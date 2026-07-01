@@ -97,7 +97,11 @@ struct Hasher<T*> {
     /// @param ptr the pointer to hash
     /// @returns a hash of the pointer
     HashCode operator()(T* ptr) const {
+#if defined(__CHERI_PURE_CAPABILITY__)
+        auto hash = __builtin_cheri_address_get(ptr);
+#else
         auto hash = reinterpret_cast<uintptr_t>(ptr);
+#endif
 #ifdef TINT_HASH_SEED
         hash ^= static_cast<uint32_t>(TINT_HASH_SEED);
 #endif
