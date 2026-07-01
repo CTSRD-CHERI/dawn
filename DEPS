@@ -461,9 +461,8 @@ deps = {
         'version': Var('dawn_node_version'),
       },
     ],
-    'condition': 'checkout_win and (dawn_node or dawn_wasm)',
+    'condition': 'checkout_win and (dawn_node or dawn_wasm) and host_os != "freebsd"',
     'dep_type': 'cipd',
-    'condition': 'host_os != "freebsd"',
   },
 
   # Upstream webgpu.h headers for testing purposes
