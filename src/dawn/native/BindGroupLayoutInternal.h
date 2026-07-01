@@ -169,7 +169,11 @@ class BindGroupLayoutInternalBase : public ApiObjectBase,
 
     bool NeedsCrossBindingValidation() const;
 
+#if defined(__CHERI_PURE_CAPABILITY__)
+    struct alignas(Ref<ObjectBase>) BufferBindingData {
+#else
     struct BufferBindingData {
+#endif
         uint64_t offset;
         uint64_t size;
     };
